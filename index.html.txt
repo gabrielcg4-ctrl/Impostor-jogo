@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Jogo do Impostor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, Arial;
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+input, button {
+  font-size: 18px;
+  padding: 12px;
+  margin: 8px;
+  width: 90%;
+  max-width: 300px;
+}
+
+button {
+  background: #1e90ff;
+  border: none;
+  color: white;
+  border-radius: 8px;
+}
+
+#card {
+  margin-top: 40px;
+  font-size: 28px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Jogo do Impostor</h1>
+
+<div id="setup">
+  <input id="word" placeholder="Palavra secreta">
+  <input id="players" type="number" placeholder="Número de jogadores">
+  <button onclick="startGame()">Começar</button>
+</div>
+
+<div id="game" class="hidden">
+  <div id="card">
+    <button onclick="reveal()">Toque para ver</button>
+  </div>
+</div>
+
+<script>
+let impostor;
+let current = 0;
+let totalPlayers;
+let secretWord;
+
+function startGame() {
+  secretWord = document.getElementById("word").value;
+  totalPlayers = parseInt(document.getElementById("players").value);
+
+  if (!secretWord || !totalPlayers) {
+    alert("Preencha tudo");
+    return;
+  }
+
+  impostor = Math.floor(Math.random() * totalPlayers);
+  current = 0;
+
+  document.getElementById("setup").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+}
+
+function reveal() {
+  const card = document.getElementById("card");
+
+  if (current >= totalPlayers) {
+    card.innerHTML = "Todos já viram. Jogo iniciado!";
+    return;
+  }
+
+  if (current === impostor) {
+    card.innerHTML = "VOCÊ É O IMPOSTOR";
+  } else {
+    card.innerHTML = "Palavra: " + secretWord;
+  }
+
+  current++;
+
+  setTimeout(() => {
+    card.innerHTML = "<button onclick='reveal()'>Passe o iPad</button>";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
